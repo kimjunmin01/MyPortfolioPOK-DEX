@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>작성자 김준민</title>
+
+ <link rel="stylesheet" href="./styles.css">
+ <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./script.js" defer></script>
+
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <div id="loaderText" style="color:var(--primary); font-weight:bold;">로딩중.. 포켓몬 데이터를 불러오는 중...</div>
+</div>
+
+<h1>POKÉDEX</h1>
+
+<div class="search-wrap">
+  <input id="searchInput" placeholder="🔎 포켓몬 이름, 타입, 특수폼 검색">
+  <select id="genSelect">
+    <option value="">전체 세대</option>
+    <option value="generation-i">1세대</option>
+    <option value="generation-ii">2세대</option>
+    <option value="generation-iii">3세대</option>
+    <option value="generation-iv">4세대</option>
+    <option value="generation-v">5세대</option>
+    <option value="generation-vi">6세대</option>
+    <option value="generation-vii">7세대</option>
+    <option value="generation-viii">8세대</option>
+    <option value="generation-ix">9세대</option>
+  </select>
+  <button id="searchBtn">🔎 검색</button>
+  <button id="resetBtn" class="reset-btn">초기화</button>
+  <button id="compareBtn" class="compare-btn">비교모드ON</button>
+</div>
+
+<div id="result" class="grid"></div>
+
+<div id="overlay" class="overlay">
+  <div class="modal" id="pokemonModal">
+    <div class="modal-header">
+      <button id="prevBtn" class="nav-btn" onclick="navPokemon(-1)">❮</button>
+      <button class="close-btn" onclick="closeModal()">닫기</button>
+      <button id="nextBtn" class="nav-btn" onclick="navPokemon(1)">❯</button>
+    </div>
+    <div id="compareArea" class="compare-container"></div>
+  </div>
+</div>
+
+</body>
+</html>
